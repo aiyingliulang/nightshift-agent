@@ -35,3 +35,9 @@ Check the source table first. Local model suggestions may be wrong. A missing pr
 I used Tirion CLI 0.5.0.983 in headless Freehand mode with Qwen3-0.6B on llama.cpp to generate the Omega invocation in [analysis.mjs](analysis.mjs). See the [original model answer](evidence/tirion.md) and [reproduction prompt](evidence/generate.sh). This was a code-generation session with tools denied. I integrated and reviewed its output, including the role prompts and the handoff to the checkpoint runner. Codex assisted with the surrounding code, testing and packaging.
 
 To reproduce, install the [official CLI](https://github.com/tirioncode/tirion), start the model above on Tirion's default llama.cpp port 9931 instead of the local development override 9932 and run `bash evidence/generate.sh`. The script prints the JSONL stream. Inspect the text deltas before applying any code. Model results vary.
+
+## Evidence status
+
+The [kill test](runs/plug-20261217T145906/events.jsonl) and its [terminal output](evidence/plug.txt) show the same SHA-256 digest across the first three journal records. Editor resumed after SIGKILL. The [overnight log](runs/night/events.jsonl) is a separate live run. Treat it as incomplete until it ends with a done record and passes `node verify.mjs runs/night/events.jsonl`. GitHub Actions checks the evidence independently of SonarQube Cloud.
+
+The original Tirion draft put options inside the agent definition. Integration moved the input and provider options to the correct Omega arguments. In a pilot, a small model misread a missing Sonar project as an outdated dependency. The production run gives Scout measured differences and constrains Editor to evidence-backed choices. Raw model notes remain visible for auditing.
