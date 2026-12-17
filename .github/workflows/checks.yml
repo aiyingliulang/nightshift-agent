@@ -1,0 +1,23 @@
+name: Daybreak checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: node --check watch.mjs && node --check analysis.mjs
+      - name: Validate published evidence
+        run: |
+          for file in runs/plug-*/events.jsonl; do
+            if test -f "$file"; then node verify.mjs "$file" --plug; fi
+          done
+          if test -f runs/night/events.jsonl && grep -q '"step":"done"' runs/night/events.jsonl; then
+            node verify.mjs runs/night/events.jsonl
+          fi

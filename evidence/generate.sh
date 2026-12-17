@@ -1,0 +1,3 @@
+#!/bin/bash
+export TIRION_BUILD_PROVIDER_PROFILE=llamacpp TIRION_OFFLINE=1
+~/.local/bin/tirion --build-base-model qwen3 --mode freehand --deny-tool '*' --max-model-requests 1 --max-output-tokens 480 --format jsonl --prompt 'IMPORTANT USER REQUEST. Write a JavaScript module. Return only code in one code block. Import {runAgent} from "@future-agi/omega-core". Export async function analyse(provider, name, data) that sets instructions based on name Scout (assess dependency drift and missing quality gate) or Editor (give one actionable morning recommendation based on Scout findings). Use const result = await runAgent({name,instructions,model:provider.id,tools:[]}, JSON.stringify(data),{providers:[provider],maxOutputTokens:100}); return result.content. /no_think'
