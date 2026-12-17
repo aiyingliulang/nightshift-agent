@@ -1,0 +1,27 @@
+{
+  "name": "nightshift-agent",
+  "version": "1.0.0",
+  "description": "Daybreak • overnight dependency and quality watch",
+  "scripts": {
+    "test": "node --test",
+    "start": "node watch.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aiyingliulang/nightshift-agent.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/aiyingliulang/nightshift-agent/issues"
+  },
+  "homepage": "https://github.com/aiyingliulang/nightshift-agent#readme",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.5.0",
+    "@future-agi/omega-memory": "^1.5.0",
+    "@future-agi/omega-sdk": "^1.5.0",
+    "zod": "^4.6.7"
+  },
+  "type": "module"
+}
