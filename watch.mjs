@@ -10,9 +10,5 @@ await shift({
   dir:'runs/'+id, observe,
   duration: process.argv.includes('--once') ? 0 : 22200000,
   interval: 300000,
-  async analyse(name,data) {
-    const text = await analyse(provider,name,data);
-    if (!text?.trim()) throw new Error('Empty reply from '+name);
-    return text.trim();
-  }
+  analyse: (name,data) => analyse(provider,name,data)
 });

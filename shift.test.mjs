@@ -18,7 +18,7 @@ for (const failure of ['Scout','Editor','none']) {
           throw new Error('interrupted');
         }
         calls.push(name);
-        return 'Review gate';
+        return {action:'Review gate'};
       }};
     if (failure!=='none') await assert.rejects(shift(args),/interrupted/);
     await shift(args);

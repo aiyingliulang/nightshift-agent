@@ -18,7 +18,7 @@ export function render(events) {
       'Hold for review. Confirm project access and inspect the latest analysis.', '',
     'Package | Locked | Latest', '---|---|---',
     ...dependencies.map(d => [d.name,d.installed,d.latest].join(' | ')), '',
-    '## Editor suggestion', '', '    '+notes.at(-1).data.replaceAll('\n','\n    '), '',
+    '## Editor suggestion', '', '    '+notes.at(-1).data.action.replaceAll('\n','\n    '), '',
     '## Changes since clock-in', ''];
   let prior;
   for (const scan of scans) {

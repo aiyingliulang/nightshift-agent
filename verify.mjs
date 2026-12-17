@@ -24,6 +24,6 @@ for (const [i,scan] of scans.entries()) {
   assert.equal(scan.round,i+1);
   const batch=events.filter(e=>e.round===scan.round && ['observe','Scout','Editor'].includes(e.step));
   assert.deepEqual(batch.map(e=>e.step),['observe','Scout','Editor']);
-  assert.ok(batch[1].data.trim() && batch[2].data.trim());
+  assert.ok(batch[1].data.note.trim() && batch[2].data.reply.trim() && batch[2].data.action.trim());
 }
 console.log('PASS', {rounds:scans.length,observedSeconds:span/1000,plug});
