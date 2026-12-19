@@ -1,0 +1,3 @@
+#!/bin/bash
+export TIRION_BUILD_PROVIDER_PROFILE=llamacpp TIRION_OFFLINE=1
+tirion --build-base-model qwen3 --mode freehand --deny-tool '*' --max-model-requests 1 --max-output-tokens 350 --format jsonl --prompt 'IMPORTANT USER REQUEST. Write a small JavaScript module for the Daybreak morning report. Return only code. Export function summarize(scans) taking a nonempty array of observations, each with ISO string at and data.sonar status string. Compute elapsed seconds from first to last using Date.parse, maximum gap seconds between consecutive scans (zero for one scan), and number of scans where data.sonar !== "OK". Return {elapsed, maxGap, unverified}. /no_think'

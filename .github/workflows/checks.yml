@@ -16,8 +16,6 @@ jobs:
       - name: Validate published evidence
         run: |
           for file in runs/plug-*/events.jsonl; do
-            if test -f "$file"; then node verify.mjs "$file" --plug; fi
+            node verify.mjs "$file" --plug
           done
-          if test -f runs/night/events.jsonl && grep -q '"step":"done"' runs/night/events.jsonl; then
-            node verify.mjs runs/night/events.jsonl
-          fi
+          node verify.mjs runs/night/events.jsonl

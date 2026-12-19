@@ -1,3 +1,4 @@
+import {summarize} from './summary.mjs';
 import {existsSync, mkdirSync, readFileSync, renameSync, writeFileSync} from 'node:fs';
 import {setTimeout as wait} from 'node:timers/promises';
 
@@ -9,10 +10,12 @@ function replace(file, data) {
 export function render(events) {
   const scans = events.filter(e => e.step === 'observe');
   const notes = events.filter(e => e.step === 'Editor');
+  const {elapsed,maxGap,unverified} = summarize(scans);
   const latest = scans.at(-1);
   const {repo,head,sonar,dependencies,project} = latest.data;
   const lines = ['# Daybreak  /  Morning brief', '',
-    `[main @ ${head}](https://github.com/${repo}/tree/main) · ${latest.at} · ${notes.length} completed rounds`, '',
+    `[main @ ${head}](https://github.com/${repo}/tree/${head}) · ${latest.at} · ${notes.length} completed rounds`, '',
+    `Observed ${elapsed} s · longest gap ${maxGap} s · ${unverified}/${scans.length} readings without a green gate`, '',
     `**[Sonar gate](https://sonarcloud.io/dashboard?id=${project}) · ${sonar}**`,
     sonar === 'OK' ? 'Latest project gate is green. Verify the revision before merging.' :
       'Hold for review. Confirm project access and inspect the latest analysis.', '',

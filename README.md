@@ -38,6 +38,17 @@ To reproduce, install the [official CLI](https://github.com/tirioncode/tirion), 
 
 ## Evidence status
 
-The [kill test](runs/plug-20261217T145906/events.jsonl) and its [terminal output](evidence/plug.txt) show the same SHA-256 digest across the first three journal records. Editor resumed after SIGKILL. The [overnight log](runs/night/events.jsonl) is a separate live run. Treat it as incomplete until it ends with a done record and passes `node verify.mjs runs/night/events.jsonl`. GitHub Actions checks the evidence independently of SonarQube Cloud.
+The [kill test](runs/plug-20261217T145906/events.jsonl) and its [terminal output](evidence/plug.txt) show the same SHA-256 digest across the first three journal records. Editor resumed after SIGKILL. The [overnight log](runs/night/events.jsonl) is a separate live run. On Dec 17, 2026, the first and last observations were at 14:58:27.339 and 21:09:02.167 UTC. The verifier counted 75 complete Scout/Editor pairs over 6 h 10 min 34.828 s with no resume. The longest gap was 301.775 s. The watched branch advanced once. All 75 Sonar lookups returned HTTP 404. This run documents the missing gate and cannot certify a later analysis.
+
+GitHub Actions checks the evidence independently of SonarQube Cloud. Verify the published artifacts without starting a model:
+
+```sh
+node verify.mjs runs/night/events.jsonl
+node verify.mjs runs/plug-20261217T145906/events.jsonl --plug
+```
+
+Omega executes the two agents through runAgent. Daybreak owns the timer, JSONL checkpoints and recovery logic. The SDK and memory packages are installed but the runner uses core directly.
 
 The original Tirion draft put options inside the agent definition. Integration moved the input and provider options to the correct Omega arguments. In a pilot, a small model misread a missing Sonar project as an outdated dependency. The production run gives Scout measured differences and constrains Editor to evidence-backed choices. Raw model notes remain visible for auditing.
+
+On Dec 19, after the overnight run, I used Tirion again to draft [shift statistics](evidence/summary.md) with [this prompt](evidence/summary.sh). The local model used gate statuses as timestamps. The [reviewed implementation](summary.mjs) uses observation times and is tested against the real log. Newly rendered reports include duration, maximum gap and non-green counts. The archived report remains as originally written.
